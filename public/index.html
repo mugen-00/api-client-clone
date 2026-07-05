@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dispatch — API Client</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="sidebar-head">
+      <span class="logo">⚡ Dispatch</span>
+      <button id="clear-history" title="Clear history">Clear</button>
+    </div>
+    <div id="history"></div>
+    <p id="history-empty" class="empty-note">No requests yet.<br/>Send one to see it here.</p>
+  </aside>
+
+  <main>
+    <section id="builder">
+      <div class="request-line">
+        <select id="method">
+          <option>GET</option>
+          <option>POST</option>
+          <option>PUT</option>
+          <option>PATCH</option>
+          <option>DELETE</option>
+        </select>
+        <input id="url" type="text" spellcheck="false"
+               placeholder="http://localhost:3000/mock/users" />
+        <button id="send">Send</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-headers" data-panel="headers-panel">Headers</button>
+        <button class="tab" id="tab-body" data-panel="body-panel">Body</button>
+      </div>
+
+      <div id="headers-panel" class="tab-panel active">
+        <div id="header-rows"></div>
+        <button id="add-header">+ Add header</button>
+      </div>
+
+      <div id="body-panel" class="tab-panel">
+        <textarea id="body" spellcheck="false"
+                  placeholder='{"raw": "request body — used for non-GET requests"}'></textarea>
+      </div>
+    </section>
+
+    <section id="response">
+      <div id="resp-placeholder" class="empty-note">
+        Hit <strong>Send</strong> to fire a request.<br/>
+        Try the built-in mock API: <code>/mock/users</code>, <code>/mock/echo</code>,
+        <code>/mock/slow</code>, <code>/mock/missing</code>
+      </div>
+      <div id="resp-content" hidden>
+        <div class="resp-meta">
+          <span id="resp-status" class="badge"></span>
+          <span id="resp-time" class="meta-chip"></span>
+          <span id="resp-size" class="meta-chip"></span>
+        </div>
+        <div class="tabs">
+          <button class="tab active" id="tab-resp-body" data-panel="resp-body-panel">Response</button>
+          <button class="tab" id="tab-resp-headers" data-panel="resp-headers-panel">Headers</button>
+        </div>
+        <div id="resp-body-panel" class="tab-panel active">
+          <pre id="resp-body"></pre>
+        </div>
+        <div id="resp-headers-panel" class="tab-panel">
+          <table id="resp-headers"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
