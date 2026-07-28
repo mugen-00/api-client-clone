@@ -1,4 +1,8 @@
-# Dispatch — API client
+# Dispatch - API client
+
+> Part of the kill-30 series by [@joseph_mugen](https://x.com/joseph_mugen): 30 SaaS rebuilt by an AI agent in 30 days.
+> built by a Claude Code agent in one run: 7 minutes, $3.84 of plan usage, unedited output.
+> Demos only, not products. The thesis: software was never the moat.
 
 A single-page API client (Postman-style): build a request with method, URL,
 headers, and body; send it server-side (no CORS pain); inspect the response
